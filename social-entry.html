@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Social Entry | PennyWise</title>
+    <meta name="view-transition" content="same-origin">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&f[]=cabinet-grotesk@800,400&display=swap');
+        :root { --font-main: 'Satoshi', sans-serif; --font-display: 'Cabinet Grotesk', sans-serif; }
+        body { font-family: var(--font-main); -webkit-font-smoothing: antialiased; }
+        .display-font { font-family: var(--font-display); }
+        @view-transition { navigation: auto; }
+        .glass-card { background: #ffffff; border: 1px solid rgba(229, 231, 235, 0.5); }
+        .form-input { background: #F8F9FA; border: 1px solid transparent; transition: all 0.2s ease; }
+        .form-input:focus { background: #ffffff; border-color: #1A1A1A; outline: none; }
+        .social-toggle-btn { transition: all 0.2s ease; }
+        .social-toggle-btn.active { background: #1A1A1A; color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .category-chip { transition: all 0.2s ease; border: 1px solid rgba(229, 231, 235, 0.5); cursor: pointer; }
+        .category-chip.active { background: #F59E0B; color: white; border-color: #F59E0B; }
+    </style>
+</head>
+
+<body>
+    <div class="flex min-h-screen bg-[#F8F9FA] text-[#1A1A1A]">
+        <!-- Sidebar -->
+        <aside class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex flex-col z-50 px-6 py-8">
+            <div class="flex items-center gap-2 mb-12 px-2">
+                <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                    <iconify-icon icon="lucide:wallet" class="text-white text-xl"></iconify-icon>
+                </div>
+                <span class="text-xl display-font font-extrabold tracking-tight">PennyWise</span>
+            </div>
+            <nav class="flex-1 space-y-1">
+                <a href="index.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon><span>Dashboard</span>
+                </a>
+                <a href="savings.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:piggy-bank" class="text-xl"></iconify-icon><span>Savings</span>
+                </a>
+                <a href="social.html" class="flex items-center gap-3 px-3 py-3 bg-gray-50 text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon><span>Social Finance</span>
+                </a>
+                <a href="activity.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:history" class="text-xl"></iconify-icon><span>Activity</span>
+                </a>
+            </nav>
+            <div class="mt-auto">
+                <div class="p-4 bg-gray-50 rounded-2xl">
+                    <p class="text-xs text-gray-400 font-medium mb-1 uppercase tracking-wider">Student Plan</p>
+                    <div class="flex items-center justify-between"><span class="text-sm font-semibold">Free Member</span>
+                        <iconify-icon icon="lucide:chevron-right" class="text-gray-400"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 ml-64 p-10 flex flex-col items-center justify-center">
+            <div class="w-full max-w-2xl">
+                <a href="social.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-black transition-colors mb-8 group">
+                    <iconify-icon icon="lucide:arrow-left" class="group-hover:-translate-x-1 transition-transform"></iconify-icon>
+                    <span class="font-medium">Back to Social Dashboard</span>
+                </a>
+
+                <div class="glass-card p-10 rounded-[2.5rem]">
+                    <header class="mb-10 text-center">
+                        <h1 class="text-3xl display-font font-extrabold tracking-tight mb-2">New Social Entry</h1>
+                        <p class="text-gray-500">Keep track of money with friends</p>
+                    </header>
+
+                    <form id="social-form" class="space-y-8">
+                        <!-- Type Toggle -->
+                        <div class="flex justify-center">
+                            <div class="bg-gray-100 p-1 rounded-2xl flex w-full max-w-[400px]">
+                                <button type="button" class="social-toggle-btn active flex-1 py-3 px-4 rounded-xl font-bold text-sm" data-type="Receivable">They owe me</button>
+                                <button type="button" class="social-toggle-btn flex-1 py-3 px-4 rounded-xl font-bold text-sm text-gray-400 hover:text-gray-600" data-type="Payable">I owe them</button>
+                            </div>
+                        </div>
+                        <input type="hidden" name="entry_type" id="entry-type" value="Receivable">
+
+                        <!-- Amount -->
+                        <div class="text-center">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">How much?</label>
+                            <div class="flex items-center justify-center gap-2">
+                                <span class="text-4xl display-font font-extrabold">Rp</span>
+                                <input type="number" name="amount" id="soc-amount" placeholder="0" required
+                                    class="text-6xl display-font font-extrabold bg-transparent border-none focus:outline-none w-72 text-center placeholder:text-gray-200">
+                            </div>
+                        </div>
+
+                        <!-- Person Details -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Person Name</label>
+                                <input type="text" name="person_name" id="soc-name" placeholder="e.g. Alex" required
+                                    class="w-full p-4 rounded-2xl form-input font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Initials</label>
+                                <input type="text" name="person_initials" id="soc-initials" placeholder="e.g. AM" maxlength="3"
+                                    class="w-full p-4 rounded-2xl form-input font-medium">
+                            </div>
+                        </div>
+
+                        <!-- Purpose -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">What was it for?</label>
+                            <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+                                <button type="button" class="category-chip active flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white" data-purpose="Pizza">
+                                    <iconify-icon icon="lucide:pizza" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Pizza</span>
+                                </button>
+                                <button type="button" class="category-chip flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white hover:border-amber-400" data-purpose="Cinema">
+                                    <iconify-icon icon="lucide:ticket" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Cinema</span>
+                                </button>
+                                <button type="button" class="category-chip flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white hover:border-amber-400" data-purpose="Travel">
+                                    <iconify-icon icon="lucide:bus" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Travel</span>
+                                </button>
+                                <button type="button" class="category-chip flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white hover:border-amber-400" data-purpose="Gift">
+                                    <iconify-icon icon="lucide:gift" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Gift</span>
+                                </button>
+                                <button type="button" class="category-chip flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white hover:border-amber-400" data-purpose="Other">
+                                    <iconify-icon icon="lucide:more-horizontal" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Other</span>
+                                </button>
+                            </div>
+                        </div>
+                        <input type="hidden" name="purpose" id="soc-purpose" value="Pizza">
+
+                        <!-- Date & Note -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Date</label>
+                                <input type="date" name="date_incurred" id="soc-date" class="w-full p-4 rounded-2xl form-input font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Note (Optional)</label>
+                                <input type="text" name="note" id="soc-note" placeholder="Add context..."
+                                    class="w-full p-4 rounded-2xl form-input font-medium">
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                            <button type="submit" id="submit-btn"
+                                class="flex-1 bg-black text-white py-4 rounded-2xl font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-xl shadow-black/5">
+                                <iconify-icon icon="lucide:user-plus"></iconify-icon>Create Social Entry
+                            </button>
+                            <a href="social.html"
+                                class="px-8 py-4 rounded-2xl font-bold text-gray-400 hover:text-black transition-colors flex items-center justify-center">
+                                Discard
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="success-msg" class="hidden text-center py-12">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <iconify-icon icon="lucide:check" class="text-3xl"></iconify-icon>
+                        </div>
+                        <h2 class="text-2xl font-bold mb-2">Entry Created!</h2>
+                        <p class="text-gray-500 mb-6">Your social entry has been saved.</p>
+                        <a href="social.html" class="bg-black text-white px-8 py-3 rounded-full font-bold hover:opacity-90 transition-opacity inline-block">
+                            Back to Social Finance
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        // Set today's date
+        document.getElementById('soc-date').valueAsDate = new Date();
+
+        // Type toggle
+        document.querySelectorAll('.social-toggle-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.social-toggle-btn').forEach(function(b) {
+                    b.classList.remove('active');
+                    b.classList.add('text-gray-400');
+                });
+                this.classList.add('active');
+                this.classList.remove('text-gray-400');
+                document.getElementById('entry-type').value = this.dataset.type;
+            });
+        });
+
+        // Purpose chips
+        document.querySelectorAll('.category-chip').forEach(function(chip) {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.category-chip').forEach(function(c) {
+                    c.classList.remove('active');
+                });
+                this.classList.add('active');
+                document.getElementById('soc-purpose').value = this.dataset.purpose;
+            });
+        });
+
+        // Auto-generate initials from name
+        document.getElementById('soc-name').addEventListener('input', function() {
+            const name = this.value.trim();
+            if (name && !document.getElementById('soc-initials').dataset.manual) {
+                const parts = name.split(' ');
+                const initials = parts.map(function(p) { return p[0]; }).join('').toUpperCase().substring(0, 3);
+                document.getElementById('soc-initials').value = initials;
+            }
+        });
+        document.getElementById('soc-initials').addEventListener('input', function() {
+            this.dataset.manual = 'true';
+        });
+
+        // Form submission
+        document.getElementById('social-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const data = {
+                entry_type: document.getElementById('entry-type').value,
+                amount: Number(document.getElementById('soc-amount').value),
+                person_name: document.getElementById('soc-name').value,
+                person_initials: document.getElementById('soc-initials').value || 'XX',
+                person_color: 'blue-100',
+                purpose: document.getElementById('soc-purpose').value,
+                date_incurred: document.getElementById('soc-date').value,
+                note: document.getElementById('soc-note').value,
+            };
+
+            if (!data.amount || data.amount <= 0) {
+                alert('Please enter an amount');
+                return;
+            }
+            if (!data.person_name) {
+                alert('Please enter a person name');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerHTML = '<iconify-icon icon="lucide:loader-2" class="animate-spin"></iconify-icon> Saving...';
+            submitBtn.disabled = true;
+
+            if (!isAPIConfigured()) {
+                setTimeout(function() {
+                    document.getElementById('social-form').classList.add('hidden');
+                    document.getElementById('success-msg').classList.remove('hidden');
+                }, 800);
+                return;
+            }
+
+            try {
+                await PennyWiseAPI.addSocialEntry(data);
+                document.getElementById('social-form').classList.add('hidden');
+                document.getElementById('success-msg').classList.remove('hidden');
+            } catch (err) {
+                alert('Failed to save: ' + err.message);
+                submitBtn.innerHTML = '<iconify-icon icon="lucide:user-plus"></iconify-icon> Create Social Entry';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

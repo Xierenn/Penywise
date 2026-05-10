@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Transaction | PennyWise</title>
+    <meta name="view-transition" content="same-origin">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&f[]=cabinet-grotesk@800,400&display=swap');
+        :root { --font-main: 'Satoshi', sans-serif; --font-display: 'Cabinet Grotesk', sans-serif; }
+        body { font-family: var(--font-main); -webkit-font-smoothing: antialiased; }
+        .display-font { font-family: var(--font-display); }
+        @view-transition { navigation: auto; }
+        .glass-card { background: #ffffff; border: 1px solid rgba(229, 231, 235, 0.5); }
+        .form-input { background: #F8F9FA; border: 1px solid transparent; transition: all 0.2s ease; }
+        .form-input:focus { background: #ffffff; border-color: #1A1A1A; outline: none; }
+        .category-chip { transition: all 0.2s ease; border: 1px solid rgba(229, 231, 235, 0.5); cursor: pointer; }
+        .category-chip.active { background: #1A1A1A; color: white; border-color: #1A1A1A; }
+        .type-btn { transition: all 0.2s ease; }
+        .type-btn.active { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); color: black; }
+    </style>
+</head>
+
+<body>
+    <div class="flex min-h-screen bg-[#F8F9FA] text-[#1A1A1A]">
+        <!-- Sidebar -->
+        <aside class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex flex-col z-50 px-6 py-8">
+            <div class="flex items-center gap-2 mb-12 px-2">
+                <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                    <iconify-icon icon="lucide:wallet" class="text-white text-xl"></iconify-icon>
+                </div>
+                <span class="text-xl display-font font-extrabold tracking-tight">PennyWise</span>
+            </div>
+            <nav class="flex-1 space-y-1">
+                <a href="index.html" class="flex items-center gap-3 px-3 py-3 bg-gray-50 text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon><span>Dashboard</span>
+                </a>
+                <a href="savings.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:piggy-bank" class="text-xl"></iconify-icon><span>Savings</span>
+                </a>
+                <a href="social.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon><span>Social Finance</span>
+                </a>
+                <a href="activity.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:history" class="text-xl"></iconify-icon><span>Activity</span>
+                </a>
+            </nav>
+            <div class="mt-auto">
+                <div class="p-4 bg-gray-50 rounded-2xl">
+                    <p class="text-xs text-gray-400 font-medium mb-1 uppercase tracking-wider">Student Plan</p>
+                    <div class="flex items-center justify-between"><span class="text-sm font-semibold">Free Member</span>
+                        <iconify-icon icon="lucide:chevron-right" class="text-gray-400"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 p-10 flex flex-col items-center justify-center">
+            <div class="w-full max-w-2xl">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-black transition-colors mb-8 group">
+                    <iconify-icon icon="lucide:arrow-left" class="group-hover:-translate-x-1 transition-transform"></iconify-icon>
+                    <span class="font-medium">Back to Dashboard</span>
+                </a>
+
+                <div class="glass-card p-10 rounded-[2.5rem]">
+                    <header class="mb-10 text-center">
+                        <h1 class="text-3xl display-font font-extrabold tracking-tight mb-2">New Entry</h1>
+                        <p class="text-gray-500">Record your daily transactions</p>
+                    </header>
+
+                    <form id="txn-form" class="space-y-8">
+                        <!-- Type Toggle -->
+                        <div class="flex justify-center">
+                            <div class="bg-gray-100 p-1 rounded-2xl flex w-full max-w-[320px]">
+                                <button type="button" class="type-btn active flex-1 py-3 px-6 rounded-xl font-bold" data-type="Expense">
+                                    Expense
+                                </button>
+                                <button type="button" class="type-btn flex-1 py-3 px-6 rounded-xl font-bold text-gray-400 hover:text-gray-600" data-type="Income">
+                                    Income
+                                </button>
+                            </div>
+                        </div>
+                        <input type="hidden" name="type" id="txn-type" value="Expense">
+
+                        <!-- Amount Input -->
+                        <div class="text-center">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Amount</label>
+                            <div class="flex items-center justify-center gap-2">
+                                <span class="text-4xl display-font font-extrabold">Rp</span>
+                                <input type="number" name="amount" id="txn-amount" placeholder="0" required
+                                    class="text-6xl display-font font-extrabold bg-transparent border-none focus:outline-none w-72 text-center placeholder:text-gray-200">
+                            </div>
+                        </div>
+
+                        <!-- Category Grid -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Category</label>
+                            <div id="category-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                                <button type="button" class="category-chip active flex flex-col items-center justify-center gap-2 p-4 rounded-2xl" data-category="Food">
+                                    <iconify-icon icon="lucide:coffee" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Food</span>
+                                </button>
+                                <button type="button" class="category-chip bg-white flex flex-col items-center justify-center gap-2 p-4 rounded-2xl hover:border-black" data-category="Transport">
+                                    <iconify-icon icon="lucide:bus" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Transport</span>
+                                </button>
+                                <button type="button" class="category-chip bg-white flex flex-col items-center justify-center gap-2 p-4 rounded-2xl hover:border-black" data-category="Study">
+                                    <iconify-icon icon="lucide:book-open" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Study</span>
+                                </button>
+                                <button type="button" class="category-chip bg-white flex flex-col items-center justify-center gap-2 p-4 rounded-2xl hover:border-black" data-category="Gaming">
+                                    <iconify-icon icon="lucide:gamepad-2" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Gaming</span>
+                                </button>
+                                <button type="button" class="category-chip bg-white flex flex-col items-center justify-center gap-2 p-4 rounded-2xl hover:border-black" data-category="Shopping">
+                                    <iconify-icon icon="lucide:shopping-bag" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Clothes</span>
+                                </button>
+                                <button type="button" class="category-chip bg-white flex flex-col items-center justify-center gap-2 p-4 rounded-2xl hover:border-black" data-category="Other">
+                                    <iconify-icon icon="lucide:more-horizontal" class="text-2xl"></iconify-icon>
+                                    <span class="text-xs font-bold">Other</span>
+                                </button>
+                            </div>
+                        </div>
+                        <input type="hidden" name="category" id="txn-category" value="Food">
+
+                        <!-- Details -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Date</label>
+                                <input type="date" name="date" id="txn-date" class="w-full p-4 rounded-2xl form-input font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Merchant / Source</label>
+                                <input type="text" name="merchant_name" id="txn-merchant" placeholder="e.g. Starbucks"
+                                    class="w-full p-4 rounded-2xl form-input font-medium">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Note</label>
+                            <input type="text" name="note" id="txn-note" placeholder="What was this for?"
+                                class="w-full p-4 rounded-2xl form-input font-medium">
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                            <button type="submit" id="submit-btn"
+                                class="flex-1 bg-black text-white py-4 rounded-2xl font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-xl shadow-black/5">
+                                <iconify-icon icon="lucide:check-circle"></iconify-icon>
+                                Save Transaction
+                            </button>
+                            <a href="index.html"
+                                class="px-8 py-4 rounded-2xl font-bold text-gray-400 hover:text-black transition-colors flex items-center justify-center">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Success Message (hidden by default) -->
+                    <div id="success-msg" class="hidden text-center py-12">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <iconify-icon icon="lucide:check" class="text-3xl"></iconify-icon>
+                        </div>
+                        <h2 class="text-2xl font-bold mb-2">Transaction Saved!</h2>
+                        <p class="text-gray-500 mb-6">Your entry has been recorded.</p>
+                        <a href="index.html" class="bg-black text-white px-8 py-3 rounded-full font-bold hover:opacity-90 transition-opacity inline-block">
+                            Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        // Set today's date as default
+        document.getElementById('txn-date').valueAsDate = new Date();
+
+        // Type toggle
+        document.querySelectorAll('.type-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.type-btn').forEach(function(b) {
+                    b.classList.remove('active');
+                    b.classList.add('text-gray-400');
+                });
+                this.classList.add('active');
+                this.classList.remove('text-gray-400');
+                document.getElementById('txn-type').value = this.dataset.type;
+            });
+        });
+
+        // Category selection
+        document.querySelectorAll('.category-chip').forEach(function(chip) {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.category-chip').forEach(function(c) {
+                    c.classList.remove('active');
+                    c.classList.add('bg-white');
+                });
+                this.classList.add('active');
+                this.classList.remove('bg-white');
+                document.getElementById('txn-category').value = this.dataset.category;
+            });
+        });
+
+        // Form submission
+        document.getElementById('txn-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const data = {
+                type: document.getElementById('txn-type').value,
+                amount: Number(document.getElementById('txn-amount').value),
+                category: document.getElementById('txn-category').value,
+                date: document.getElementById('txn-date').value,
+                merchant_name: document.getElementById('txn-merchant').value,
+                note: document.getElementById('txn-note').value,
+                status: 'Paid'
+            };
+
+            if (!data.amount || data.amount <= 0) {
+                alert('Please enter an amount');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerHTML = '<iconify-icon icon="lucide:loader-2" class="animate-spin"></iconify-icon> Saving...';
+            submitBtn.disabled = true;
+
+            if (!isAPIConfigured()) {
+                // Simulate success
+                setTimeout(function() {
+                    document.getElementById('txn-form').classList.add('hidden');
+                    document.getElementById('success-msg').classList.remove('hidden');
+                }, 800);
+                return;
+            }
+
+            try {
+                await PennyWiseAPI.addTransaction(data);
+                document.getElementById('txn-form').classList.add('hidden');
+                document.getElementById('success-msg').classList.remove('hidden');
+            } catch (err) {
+                alert('Failed to save: ' + err.message);
+                submitBtn.innerHTML = '<iconify-icon icon="lucide:check-circle"></iconify-icon> Save Transaction';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

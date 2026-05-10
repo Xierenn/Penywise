@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Finance | PennyWise</title>
+    <meta name="view-transition" content="same-origin">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&f[]=cabinet-grotesk@800,400&display=swap');
+        :root { --font-main: 'Satoshi', sans-serif; --font-display: 'Cabinet Grotesk', sans-serif; }
+        body { font-family: var(--font-main); -webkit-font-smoothing: antialiased; }
+        .display-font { font-family: var(--font-display); }
+        @view-transition { navigation: auto; }
+        .glass-card { background: #ffffff; border: 1px solid rgba(229, 231, 235, 0.5); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .glass-card:hover { box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04); }
+        @keyframes pulse-skeleton { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .skeleton { animation: pulse-skeleton 1.5s ease-in-out infinite; background: #e5e7eb; border-radius: 0.5rem; }
+    </style>
+</head>
+
+<body>
+    <div class="flex min-h-screen bg-[#F8F9FA] text-[#1A1A1A]">
+        <!-- Sidebar -->
+        <aside class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex flex-col z-50 px-6 py-8">
+            <div class="flex items-center gap-2 mb-12 px-2">
+                <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                    <iconify-icon icon="lucide:wallet" class="text-white text-xl"></iconify-icon>
+                </div>
+                <span class="text-xl display-font font-extrabold tracking-tight">PennyWise</span>
+            </div>
+            <nav class="flex-1 space-y-1">
+                <a href="index.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon><span>Dashboard</span>
+                </a>
+                <a href="savings.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:piggy-bank" class="text-xl"></iconify-icon><span>Savings</span>
+                </a>
+                <a href="social.html" class="flex items-center gap-3 px-3 py-3 bg-gray-50 text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon><span>Social Finance</span>
+                </a>
+                <a href="activity.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:history" class="text-xl"></iconify-icon><span>Activity</span>
+                </a>
+            </nav>
+            <div class="mt-auto">
+                <div class="p-4 bg-gray-50 rounded-2xl">
+                    <p class="text-xs text-gray-400 font-medium mb-1 uppercase tracking-wider">Student Plan</p>
+                    <div class="flex items-center justify-between"><span class="text-sm font-semibold">Free Member</span>
+                        <iconify-icon icon="lucide:chevron-right" class="text-gray-400"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 ml-64 p-10 max-w-[1440px]">
+            <header class="flex justify-between items-end mb-12">
+                <div>
+                    <h1 class="text-4xl display-font font-extrabold tracking-tight mb-2">Social Finance</h1>
+                    <p class="text-gray-500 text-lg">Track money between friends</p>
+                </div>
+                <a href="social-entry.html" class="flex items-center gap-2 bg-black text-white px-6 py-3 rounded-full font-bold hover:opacity-90 transition-all shadow-sm">
+                    <iconify-icon icon="lucide:user-plus" class="text-xl"></iconify-icon>New Entry
+                </a>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                <!-- Receivables -->
+                <div class="glass-card p-8 rounded-[2rem]">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center">
+                                <iconify-icon icon="lucide:arrow-down-left" class="text-xl"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold">They owe you</h3>
+                                <p class="text-sm text-gray-400">Outstanding receivables</p>
+                            </div>
+                        </div>
+                        <span id="total-receivable" class="text-2xl display-font font-extrabold text-amber-600">
+                            <span class="skeleton inline-block h-7 w-28"></span>
+                        </span>
+                    </div>
+                    <div id="receivables-cards" class="space-y-4">
+                        <div class="skeleton h-16 w-full rounded-2xl"></div>
+                        <div class="skeleton h-16 w-full rounded-2xl"></div>
+                    </div>
+                </div>
+
+                <!-- Payables -->
+                <div class="glass-card p-8 rounded-[2rem] bg-gray-900 text-white">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-white/10 text-white rounded-xl flex items-center justify-center">
+                                <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold">You owe them</h3>
+                                <p class="text-sm text-gray-400">Active debts to settle</p>
+                            </div>
+                        </div>
+                        <span id="total-payable" class="text-2xl display-font font-extrabold text-rose-400">
+                            <span class="skeleton inline-block h-7 w-28" style="background:rgba(255,255,255,0.1)"></span>
+                        </span>
+                    </div>
+                    <div id="payables-cards" class="space-y-4">
+                        <div class="skeleton h-16 w-full rounded-2xl" style="background:rgba(255,255,255,0.05)"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Table -->
+            <div class="glass-card p-8 rounded-[2rem]">
+                <h3 class="text-xl font-bold mb-6">Recent Activity</h3>
+                <table class="w-full">
+                    <thead>
+                        <tr class="text-sm font-bold text-gray-400 uppercase tracking-wider border-b border-gray-100">
+                            <th class="text-left pb-4">Person</th>
+                            <th class="text-left pb-4">Purpose</th>
+                            <th class="text-left pb-4">Date</th>
+                            <th class="text-left pb-4">Status</th>
+                            <th class="text-right pb-4">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="social-history">
+                        <tr><td colspan="5" class="py-8 text-center text-gray-400">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        async function loadSocial() {
+            if (!isAPIConfigured()) {
+                loadStaticSocial();
+                return;
+            }
+            try {
+                const data = await PennyWiseAPI.getSocialLedger();
+                renderSocial(data);
+            } catch (err) {
+                console.error('Failed to load social data:', err);
+                loadStaticSocial();
+            }
+        }
+
+        function renderSocial(data) {
+            document.getElementById('total-receivable').textContent = formatRupiah(data.totalReceivable);
+            document.getElementById('total-payable').textContent = formatRupiah(data.totalPayable);
+
+            // Receivables cards
+            const recContainer = document.getElementById('receivables-cards');
+            if (data.receivables.length === 0) {
+                recContainer.innerHTML = '<p class="text-gray-400 text-sm text-center py-4">No outstanding receivables</p>';
+            } else {
+                recContainer.innerHTML = data.receivables.map(function(item) {
+                    return `
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-2xl group transition-all hover:bg-amber-50/50 border border-transparent hover:border-amber-100">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-${item.person_color} flex items-center justify-center text-xs font-bold">${item.person_initials}</div>
+                            <div>
+                                <p class="font-bold">${item.person_name}</p>
+                                <p class="text-sm text-gray-400">${item.purpose}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-bold text-amber-600">${formatRupiah(item.amount)}</span>
+                            <button class="p-2 hover:bg-white rounded-lg transition-colors text-gray-400 hover:text-black" title="Send Reminder">
+                                <iconify-icon icon="lucide:bell"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            // Payables cards
+            const payContainer = document.getElementById('payables-cards');
+            if (data.payables.length === 0) {
+                payContainer.innerHTML = '<p class="text-gray-400 text-sm text-center py-4">No debts!</p>';
+            } else {
+                payContainer.innerHTML = data.payables.map(function(item) {
+                    return `
+                    <div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors border border-white/5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold">${item.person_initials}</div>
+                            <div>
+                                <p class="font-bold">${item.person_name}</p>
+                                <p class="text-sm text-gray-400">${item.purpose}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-bold text-rose-400">${formatRupiah(item.amount)}</span>
+                            <button class="bg-white text-black px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-rose-400 transition-colors">Pay</button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            // History table
+            const allEntries = data.all || [];
+            const historyBody = document.getElementById('social-history');
+            if (allEntries.length === 0) {
+                historyBody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-gray-400">No entries yet</td></tr>';
+            } else {
+                historyBody.innerHTML = allEntries.map(function(entry) {
+                    const isReceivable = entry.entry_type === 'Receivable';
+                    const amountClass = isReceivable ? 'text-emerald-600' : 'text-rose-500';
+                    const prefix = isReceivable ? '+' : '-';
+                    const statusClass = entry.status === 'Unpaid'
+                        ? 'bg-amber-100 text-amber-700'
+                        : 'bg-emerald-100 text-emerald-700';
+                    return `
+                    <tr class="h-16 group hover:bg-gray-50/50 transition-colors">
+                        <td class="flex items-center gap-3 mt-2">
+                            <div class="w-8 h-8 rounded-full bg-${entry.person_color} flex items-center justify-center text-[10px] font-bold">${entry.person_initials}</div>
+                            <span class="font-medium">${entry.person_name}</span>
+                        </td>
+                        <td class="text-gray-500">${entry.purpose}</td>
+                        <td class="text-gray-500">${formatDate(entry.date_incurred)}</td>
+                        <td>
+                            <span class="px-3 py-1 ${statusClass} rounded-full text-xs font-bold">${entry.status}</span>
+                        </td>
+                        <td class="text-right font-bold ${amountClass}">${prefix}${formatRupiah(entry.amount)}</td>
+                    </tr>`;
+                }).join('');
+            }
+        }
+
+        function loadStaticSocial() {
+            renderSocial({
+                totalReceivable: 1860000,
+                totalPayable: 675000,
+                receivables: [
+                    { person_name:'Alex Murphy', person_initials:'AM', person_color:'blue-100', amount:187500, purpose:'Shared Pizza', status:'Unpaid' },
+                    { person_name:'Sarah Lee', person_initials:'SL', person_color:'purple-100', amount:675000, purpose:'Cinema Tickets', status:'Unpaid' },
+                    { person_name:'Jake Doe', person_initials:'JD', person_color:'emerald-100', amount:997500, purpose:'Bus Fair', status:'Unpaid' },
+                ],
+                payables: [
+                    { person_name:'Dad', person_initials:'DAD', person_color:'white/10', amount:675000, purpose:'Math Tutor', status:'Unpaid' },
+                ],
+                all: [
+                    { entry_type:'Receivable', person_name:'Alex Murphy', person_initials:'AM', person_color:'blue-100', amount:187500, purpose:'Shared Pizza', date_incurred:'2023-10-22T00:00:00.000Z', status:'Unpaid' },
+                    { entry_type:'Payable', person_name:'Dad', person_initials:'DAD', person_color:'white/10', amount:675000, purpose:'Math Tutor', date_incurred:'2023-10-24T00:00:00.000Z', status:'Unpaid' },
+                    { entry_type:'Receivable', person_name:'Sarah Lee', person_initials:'SL', person_color:'purple-100', amount:675000, purpose:'Cinema Tickets', date_incurred:'2023-10-20T00:00:00.000Z', status:'Unpaid' },
+                ]
+            });
+        }
+
+        loadSocial();
+    </script>
+</body>
+
+</html>

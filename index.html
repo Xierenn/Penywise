@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PennyWise | Student Finance</title>
+    <meta name="view-transition" content="same-origin">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&f[]=cabinet-grotesk@800,400&display=swap');
+
+        :root {
+            --font-main: 'Satoshi', sans-serif;
+            --font-display: 'Cabinet Grotesk', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .display-font {
+            font-family: var(--font-display);
+        }
+
+        @view-transition {
+            navigation: auto;
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04);
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        @keyframes pulse-skeleton {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .skeleton {
+            animation: pulse-skeleton 1.5s ease-in-out infinite;
+            background: #e5e7eb;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flex min-h-screen bg-[#F8F9FA] text-[#1A1A1A]">
+        <!-- Sidebar Navigation -->
+        <aside class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex flex-col z-50 px-6 py-8">
+            <div class="flex items-center gap-2 mb-12 px-2">
+                <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                    <iconify-icon icon="lucide:wallet" class="text-white text-xl"></iconify-icon>
+                </div>
+                <span class="text-xl display-font font-extrabold tracking-tight">PennyWise</span>
+            </div>
+
+            <nav class="flex-1 space-y-1">
+                <a href="index.html" id="nav-dashboard"
+                    class="flex items-center gap-3 px-3 py-3 bg-gray-50 text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                    <span>Dashboard</span>
+                </a>
+                <a href="savings.html" id="nav-savings"
+                    class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:piggy-bank" class="text-xl"></iconify-icon>
+                    <span>Savings</span>
+                </a>
+                <a href="social.html" id="nav-social"
+                    class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+                    <span>Social Finance</span>
+                </a>
+                <a href="activity.html" id="nav-history"
+                    class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:history" class="text-xl"></iconify-icon>
+                    <span>Activity</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto">
+                <div class="p-4 bg-gray-50 rounded-2xl">
+                    <p class="text-xs text-gray-400 font-medium mb-1 uppercase tracking-wider">Student Plan</p>
+                    <div class="flex items-center justify-between">
+                        <span id="plan-type" class="text-sm font-semibold">Free Member</span>
+                        <iconify-icon icon="lucide:chevron-right" class="text-gray-400"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 p-10 max-w-[1440px]">
+            <!-- Header -->
+            <header class="flex justify-between items-center mb-10">
+                <div>
+                    <h1 class="text-3xl display-font font-extrabold tracking-tight mb-1">Hi, <span id="user-name">Leo</span> 👋</h1>
+                    <p class="text-gray-500" id="current-date"></p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="transaction.html"
+                        class="flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-full font-medium hover:opacity-90 transition-opacity">
+                        <iconify-icon icon="lucide:plus"></iconify-icon>
+                        Add Entry
+                    </a>
+                    <div class="w-10 h-10 rounded-full bg-gray-200 border-2 border-white shadow-sm"></div>
+                </div>
+            </header>
+
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-12 gap-6">
+
+                <!-- Balance Card -->
+                <div class="col-span-12 lg:col-span-4 glass-card p-8 rounded-[2rem]">
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="text-sm font-medium text-gray-400 uppercase tracking-widest">Total Balance</span>
+                        <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+                            <iconify-icon icon="lucide:trending-up"></iconify-icon>
+                        </div>
+                    </div>
+                    <h2 id="total-balance" class="text-4xl display-font font-extrabold mb-4">
+                        <div class="skeleton h-10 w-48"></div>
+                    </h2>
+                    <div class="flex gap-2 text-sm">
+                        <span class="text-emerald-500 font-bold">+12%</span>
+                        <span class="text-gray-400">since last month</span>
+                    </div>
+                </div>
+
+                <!-- Savings Goal (Top Goal) -->
+                <div class="col-span-12 lg:col-span-8 glass-card p-8 rounded-[2rem] flex flex-col justify-between" id="top-goal-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 id="goal-name" class="text-xl font-bold mb-1">
+                                    <div class="skeleton h-6 w-40"></div>
+                                </h3>
+                                <p id="goal-target" class="text-gray-500">
+                                    <div class="skeleton h-4 w-32 mt-1"></div>
+                                </p>
+                            </div>
+                            <div class="text-right">
+                                <span id="goal-pct" class="text-2xl font-bold">--</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-4 bg-gray-100 rounded-full overflow-hidden mb-2">
+                            <div id="goal-bar" class="h-full bg-black rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-sm font-medium pt-4">
+                        <span id="goal-saved" class="text-gray-400">--</span>
+                        <span id="goal-remaining" class="text-black">--</span>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="col-span-12 lg:col-span-7 glass-card p-8 rounded-[2rem]">
+                    <div class="flex items-center justify-between mb-8">
+                        <h3 class="text-xl font-bold">Recent Transactions</h3>
+                        <a href="activity.html" id="view-all-tx"
+                            class="text-sm font-medium text-gray-400 hover:text-black">View All</a>
+                    </div>
+                    <div id="recent-txns" class="space-y-6">
+                        <!-- Skeleton loading -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="skeleton w-12 h-12 rounded-2xl"></div>
+                                <div>
+                                    <div class="skeleton h-4 w-32 mb-2"></div>
+                                    <div class="skeleton h-3 w-24"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton h-4 w-20"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="skeleton w-12 h-12 rounded-2xl"></div>
+                                <div>
+                                    <div class="skeleton h-4 w-28 mb-2"></div>
+                                    <div class="skeleton h-3 w-20"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton h-4 w-20"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="skeleton w-12 h-12 rounded-2xl"></div>
+                                <div>
+                                    <div class="skeleton h-4 w-24 mb-2"></div>
+                                    <div class="skeleton h-3 w-20"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton h-4 w-20"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Tracking -->
+                <div class="col-span-12 lg:col-span-5 space-y-6">
+                    <!-- Receivables -->
+                    <div class="glass-card p-8 rounded-[2rem] bg-amber-50/30 border-amber-100">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-8 h-8 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center">
+                                <iconify-icon icon="lucide:hand-metal"></iconify-icon>
+                            </div>
+                            <h3 class="text-lg font-bold">Friends owe you</h3>
+                        </div>
+                        <div id="receivables-list" class="space-y-4">
+                            <div class="skeleton h-10 w-full rounded-xl"></div>
+                            <div class="skeleton h-10 w-full rounded-xl"></div>
+                        </div>
+                    </div>
+
+                    <!-- Payables -->
+                    <div class="glass-card p-8 rounded-[2rem] bg-gray-900 text-white">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-8 h-8 bg-white/10 text-white rounded-lg flex items-center justify-center">
+                                <iconify-icon icon="lucide:credit-card"></iconify-icon>
+                            </div>
+                            <h3 class="text-lg font-bold">You owe</h3>
+                        </div>
+                        <div id="payables-list" class="space-y-4">
+                            <div class="skeleton h-10 w-full rounded-xl" style="background: rgba(255,255,255,0.1)"></div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Total debt</span>
+                            <span id="total-debt" class="text-lg font-bold text-rose-400">--</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        // Set current date
+        const now = new Date();
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        document.getElementById('current-date').textContent =
+            days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+
+        // Load dashboard data
+        async function loadDashboard() {
+            if (!isAPIConfigured()) {
+                console.warn('API not configured. Showing static data.');
+                loadStaticData();
+                return;
+            }
+
+            try {
+                const data = await PennyWiseAPI.getDashboard();
+
+                // User profile
+                if (data.profile) {
+                    document.getElementById('user-name').textContent = data.profile.user_name || 'Leo';
+                    document.getElementById('plan-type').textContent = data.profile.plan_type || 'Free Member';
+                }
+
+                // Balance
+                document.getElementById('total-balance').textContent = formatRupiah(data.balance);
+
+                // Top savings goal
+                if (data.topSavingsGoal) {
+                    const goal = data.topSavingsGoal;
+                    document.getElementById('goal-name').textContent = goal.goal_name;
+                    document.getElementById('goal-target').textContent = 'Target: ' + formatRupiah(goal.target_amount);
+                    document.getElementById('goal-pct').textContent = goal.percentage + '%';
+                    document.getElementById('goal-bar').style.width = goal.percentage + '%';
+                    document.getElementById('goal-saved').textContent = formatRupiah(goal.current_saved) + ' saved';
+                    document.getElementById('goal-remaining').textContent = formatRupiah(goal.target_amount - goal.current_saved) + ' remaining';
+                }
+
+                // Recent transactions
+                renderRecentTransactions(data.recentTransactions || []);
+
+                // Social data
+                if (data.social) {
+                    renderReceivables(data.social.receivables || []);
+                    renderPayables(data.social.payables || []);
+                    document.getElementById('total-debt').textContent = formatRupiah(data.social.totalPayable);
+                }
+
+            } catch (err) {
+                console.error('Failed to load dashboard:', err);
+                loadStaticData();
+            }
+        }
+
+        function renderRecentTransactions(txns) {
+            const container = document.getElementById('recent-txns');
+            if (txns.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-4">No transactions yet</p>';
+                return;
+            }
+            container.innerHTML = txns.slice(0, 5).map(function(txn) {
+                const colors = getCategoryColors(txn.category, txn.type);
+                const icon = getCategoryIcon(txn.category);
+                const isExpense = txn.type === 'Expense';
+                const amountClass = isExpense ? 'text-rose-500' : 'text-emerald-500';
+                const prefix = isExpense ? '-' : '+';
+                return `
+                    <div class="flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 ${colors.bg} rounded-2xl flex items-center justify-center ${colors.text} group-hover:opacity-80 transition-colors">
+                                <iconify-icon icon="${icon}" class="text-xl"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="font-bold">${txn.merchant_name}</p>
+                                <p class="text-sm text-gray-400">${formatDate(txn.date)}</p>
+                            </div>
+                        </div>
+                        <span class="font-bold ${amountClass}">${prefix}${formatRupiah(txn.amount)}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderReceivables(items) {
+            const container = document.getElementById('receivables-list');
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-sm text-center py-2">No receivables</p>';
+                return;
+            }
+            container.innerHTML = items.map(function(item) {
+                return `
+                    <div class="flex justify-between items-center bg-white/60 p-3 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-${item.person_color} flex items-center justify-center text-[10px] font-bold">${item.person_initials}</div>
+                            <span class="text-sm font-medium">${item.person_name} (${item.purpose})</span>
+                        </div>
+                        <span class="text-sm font-bold text-amber-600">${formatRupiah(item.amount)}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPayables(items) {
+            const container = document.getElementById('payables-list');
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-sm text-center py-2">No debts</p>';
+                return;
+            }
+            container.innerHTML = items.map(function(item) {
+                return `
+                    <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[10px] font-bold">${item.person_initials}</div>
+                            <span class="text-sm font-medium">${item.person_name} (${item.purpose})</span>
+                        </div>
+                        <span class="text-sm font-bold text-rose-400">${formatRupiah(item.amount)}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Static fallback data (when API not configured)
+        function loadStaticData() {
+            document.getElementById('total-balance').textContent = 'Rp 19.267.500';
+            document.getElementById('goal-name').textContent = 'MacBook Air Fund';
+            document.getElementById('goal-target').textContent = 'Target: Rp 14.985.000';
+            document.getElementById('goal-pct').textContent = '72%';
+            document.getElementById('goal-bar').style.width = '72%';
+            document.getElementById('goal-saved').textContent = 'Rp 10.800.000 saved';
+            document.getElementById('goal-remaining').textContent = 'Rp 4.185.000 remaining';
+
+            document.getElementById('recent-txns').innerHTML = `
+                <div class="flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-rose-50 rounded-2xl flex items-center justify-center text-rose-500"><iconify-icon icon="lucide:coffee" class="text-xl"></iconify-icon></div>
+                        <div><p class="font-bold">Blue Bottle Coffee</p><p class="text-sm text-gray-400">Today, 09:30 AM</p></div>
+                    </div>
+                    <span class="font-bold text-rose-500">-Rp 82.500</span>
+                </div>
+                <div class="flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600"><iconify-icon icon="lucide:arrow-down-left" class="text-xl"></iconify-icon></div>
+                        <div><p class="font-bold">Weekly Allowance</p><p class="text-sm text-gray-400">Oct 23, 2023</p></div>
+                    </div>
+                    <span class="font-bold text-emerald-500">+Rp 750.000</span>
+                </div>
+                <div class="flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-rose-50 rounded-2xl flex items-center justify-center text-rose-500"><iconify-icon icon="lucide:shopping-bag" class="text-xl"></iconify-icon></div>
+                        <div><p class="font-bold">Vans Store</p><p class="text-sm text-gray-400">Oct 22, 2023</p></div>
+                    </div>
+                    <span class="font-bold text-rose-500">-Rp 975.000</span>
+                </div>
+            `;
+
+            document.getElementById('receivables-list').innerHTML = `
+                <div class="flex justify-between items-center bg-white/60 p-3 rounded-xl">
+                    <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-[10px] font-bold text-blue-600">AM</div><span class="text-sm font-medium">Alex Murphy (Pizza)</span></div>
+                    <span class="text-sm font-bold text-amber-600">Rp 180.000</span>
+                </div>
+                <div class="flex justify-between items-center bg-white/60 p-3 rounded-xl">
+                    <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-[10px] font-bold text-purple-600">SL</div><span class="text-sm font-medium">Sarah Lee (Cinema)</span></div>
+                    <span class="text-sm font-bold text-amber-600">Rp 127.500</span>
+                </div>
+            `;
+
+            document.getElementById('payables-list').innerHTML = `
+                <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl">
+                    <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[10px] font-bold">DAD</div><span class="text-sm font-medium">Dad (Math Tutor)</span></div>
+                    <span class="text-sm font-bold text-rose-400">Rp 675.000</span>
+                </div>
+            `;
+            document.getElementById('total-debt').textContent = 'Rp 675.000';
+        }
+
+        loadDashboard();
+    </script>
+</body>
+
+</html>

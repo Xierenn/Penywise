@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity History | PennyWise</title>
+    <meta name="view-transition" content="same-origin">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&f[]=cabinet-grotesk@800,400&display=swap');
+        :root { --font-main: 'Satoshi', sans-serif; --font-display: 'Cabinet Grotesk', sans-serif; }
+        body { font-family: var(--font-main); -webkit-font-smoothing: antialiased; }
+        .display-font { font-family: var(--font-display); }
+        @view-transition { navigation: auto; }
+        .glass-card { background: #ffffff; border: 1px solid rgba(229, 231, 235, 0.5); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .glass-card:hover { box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04); }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        @keyframes pulse-skeleton { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .skeleton { animation: pulse-skeleton 1.5s ease-in-out infinite; background: #e5e7eb; border-radius: 0.5rem; }
+        .filter-btn.active { background: #1a1a1a !important; color: white !important; border-color: #1a1a1a !important; }
+    </style>
+</head>
+
+<body>
+    <div class="flex min-h-screen bg-[#F8F9FA] text-[#1A1A1A]">
+        <!-- Sidebar -->
+        <aside class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex flex-col z-50 px-6 py-8">
+            <div class="flex items-center gap-2 mb-12 px-2">
+                <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                    <iconify-icon icon="lucide:wallet" class="text-white text-xl"></iconify-icon>
+                </div>
+                <span class="text-xl display-font font-extrabold tracking-tight">PennyWise</span>
+            </div>
+            <nav class="flex-1 space-y-1">
+                <a href="index.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon><span>Dashboard</span>
+                </a>
+                <a href="savings.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:piggy-bank" class="text-xl"></iconify-icon><span>Savings</span>
+                </a>
+                <a href="social.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon><span>Social Finance</span>
+                </a>
+                <a href="activity.html" class="flex items-center gap-3 px-3 py-3 bg-gray-50 text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:history" class="text-xl"></iconify-icon><span>Activity</span>
+                </a>
+            </nav>
+            <div class="mt-auto">
+                <div class="p-4 bg-gray-50 rounded-2xl">
+                    <p class="text-xs text-gray-400 font-medium mb-1 uppercase tracking-wider">Student Plan</p>
+                    <div class="flex items-center justify-between"><span class="text-sm font-semibold">Free Member</span>
+                        <iconify-icon icon="lucide:chevron-right" class="text-gray-400"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 ml-64 p-10 max-w-[1440px]">
+            <header class="flex justify-between items-center mb-10">
+                <div>
+                    <h1 class="text-3xl display-font font-extrabold tracking-tight mb-1">Activity History</h1>
+                    <p class="text-gray-500">Track every penny of your student budget</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="transaction.html" class="flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-full font-medium hover:opacity-90 transition-opacity">
+                        <iconify-icon icon="lucide:plus"></iconify-icon>Add Entry
+                    </a>
+                </div>
+            </header>
+
+            <!-- Filters -->
+            <div class="mb-8 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+                <div class="flex-1 w-full md:max-w-md relative">
+                    <iconify-icon icon="lucide:search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></iconify-icon>
+                    <input type="text" id="search-input" placeholder="Search transactions..."
+                        class="w-full pl-12 pr-4 py-3 bg-white border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-black/5 transition-all">
+                </div>
+                <div class="flex gap-3 overflow-x-auto scrollbar-hide pb-2 md:pb-0">
+                    <button class="filter-btn active px-6 py-2.5 bg-black text-white rounded-full text-sm font-semibold" data-filter="all">All</button>
+                    <button class="filter-btn px-6 py-2.5 bg-white border border-gray-100 text-gray-500 hover:text-black hover:border-black rounded-full text-sm font-semibold transition-all" data-filter="Income">Income</button>
+                    <button class="filter-btn px-6 py-2.5 bg-white border border-gray-100 text-gray-500 hover:text-black hover:border-black rounded-full text-sm font-semibold transition-all" data-filter="Expense">Expenses</button>
+                </div>
+            </div>
+
+            <!-- Transaction List -->
+            <div class="glass-card rounded-[2rem] overflow-hidden">
+                <div class="p-8 bg-gray-50/50 border-b border-gray-100">
+                    <div class="flex items-center justify-between text-sm font-bold text-gray-400 uppercase tracking-widest">
+                        <span>Transaction Details</span>
+                        <div class="flex gap-12">
+                            <span class="w-28 text-right">Amount</span>
+                            <span class="w-24 text-right">Status</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="txn-list" class="p-8 space-y-10">
+                    <!-- Loading skeleton -->
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between"><div class="flex items-center gap-5"><div class="skeleton w-14 h-14 rounded-2xl"></div><div><div class="skeleton h-5 w-36 mb-2"></div><div class="skeleton h-3 w-24"></div></div></div><div class="skeleton h-5 w-24"></div></div>
+                        <div class="flex items-center justify-between"><div class="flex items-center gap-5"><div class="skeleton w-14 h-14 rounded-2xl"></div><div><div class="skeleton h-5 w-28 mb-2"></div><div class="skeleton h-3 w-20"></div></div></div><div class="skeleton h-5 w-24"></div></div>
+                        <div class="flex items-center justify-between"><div class="flex items-center gap-5"><div class="skeleton w-14 h-14 rounded-2xl"></div><div><div class="skeleton h-5 w-32 mb-2"></div><div class="skeleton h-3 w-24"></div></div></div><div class="skeleton h-5 w-24"></div></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        let allTransactions = [];
+        let currentFilter = 'all';
+
+        async function loadTransactions() {
+            if (!isAPIConfigured()) {
+                loadStaticTransactions();
+                return;
+            }
+            try {
+                allTransactions = await PennyWiseAPI.getTransactions();
+                renderTransactions(allTransactions);
+            } catch (err) {
+                console.error('Failed to load transactions:', err);
+                loadStaticTransactions();
+            }
+        }
+
+        function renderTransactions(txns) {
+            const container = document.getElementById('txn-list');
+            if (txns.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-8">No transactions found</p>';
+                return;
+            }
+
+            // Group by date
+            const groups = {};
+            txns.forEach(function(txn) {
+                const label = getDateLabel(txn.date);
+                if (!groups[label]) groups[label] = [];
+                groups[label].push(txn);
+            });
+
+            let html = '';
+            Object.keys(groups).forEach(function(label) {
+                html += `<section>
+                    <h3 class="text-sm font-bold text-gray-400 mb-6 flex items-center gap-2">
+                        <iconify-icon icon="lucide:calendar-days"></iconify-icon>${label}
+                    </h3>
+                    <div class="space-y-6">`;
+
+                groups[label].forEach(function(txn) {
+                    const colors = getCategoryColors(txn.category, txn.type);
+                    const icon = getCategoryIcon(txn.category);
+                    const isExpense = txn.type === 'Expense';
+                    const amountClass = isExpense ? 'text-rose-500' : 'text-emerald-500';
+                    const prefix = isExpense ? '-' : '+';
+                    const statusClass = txn.status === 'Settled'
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : 'bg-gray-100 text-gray-500';
+
+                    html += `
+                        <div class="flex items-center justify-between group transition-all duration-300">
+                            <div class="flex items-center gap-5">
+                                <div class="w-14 h-14 ${colors.bg} ${colors.text} rounded-2xl flex items-center justify-center">
+                                    <iconify-icon icon="${icon}" class="text-2xl"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-lg">${txn.merchant_name}</p>
+                                    <p class="text-sm text-gray-400 flex items-center gap-1">${txn.category} &bull; ${formatTime(txn.time)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-12">
+                                <span class="text-lg font-bold ${amountClass} w-28 text-right">${prefix}${formatRupiah(txn.amount)}</span>
+                                <span class="px-3 py-1 ${statusClass} rounded-lg text-xs font-bold uppercase w-24 text-center">${txn.status}</span>
+                            </div>
+                        </div>`;
+                });
+
+                html += '</div></section>';
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                applyFilters();
+            });
+        });
+
+        // Search
+        document.getElementById('search-input').addEventListener('input', function() {
+            applyFilters();
+        });
+
+        function applyFilters() {
+            const search = document.getElementById('search-input').value.toLowerCase();
+            let filtered = allTransactions;
+
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(function(t) { return t.type === currentFilter; });
+            }
+            if (search) {
+                filtered = filtered.filter(function(t) {
+                    return (t.merchant_name || '').toLowerCase().includes(search) ||
+                           (t.category || '').toLowerCase().includes(search) ||
+                           (t.note || '').toLowerCase().includes(search);
+                });
+            }
+            renderTransactions(filtered);
+        }
+
+        // Static fallback
+        function loadStaticTransactions() {
+            allTransactions = [
+                { id:'TXN-001', date:'2023-10-24T00:00:00.000Z', time:0.3958, type:'Expense', amount:82500, merchant_name:'Blue Bottle Coffee', category:'Food', status:'Paid' },
+                { id:'TXN-002', date:'2023-10-24T00:00:00.000Z', time:0.3229, type:'Expense', amount:300000, merchant_name:'Bus Fare Top-up', category:'Transport', status:'Paid' },
+                { id:'TXN-003', date:'2023-10-23T00:00:00.000Z', time:0.3333, type:'Income', amount:750000, merchant_name:'Weekly Allowance', category:'Income', status:'Settled' },
+                { id:'TXN-004', date:'2023-10-23T00:00:00.000Z', time:0.4167, type:'Expense', amount:104850, merchant_name:'Netflix Student Plan', category:'Subscriptions', status:'Paid' },
+                { id:'TXN-005', date:'2023-10-22T00:00:00.000Z', time:0.625, type:'Expense', amount:975000, merchant_name:'Vans Store', category:'Shopping', status:'Paid' },
+            ];
+            renderTransactions(allTransactions);
+        }
+
+        loadTransactions();
+    </script>
+</body>
+
+</html>

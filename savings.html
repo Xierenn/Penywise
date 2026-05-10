@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Goals | PennyWise</title>
+    <meta name="view-transition" content="same-origin">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&f[]=cabinet-grotesk@800,400&display=swap');
+        :root { --font-main: 'Satoshi', sans-serif; --font-display: 'Cabinet Grotesk', sans-serif; }
+        body { font-family: var(--font-main); -webkit-font-smoothing: antialiased; }
+        .display-font { font-family: var(--font-display); }
+        @view-transition { navigation: auto; }
+        .glass-card { background: #ffffff; border: 1px solid rgba(229, 231, 235, 0.5); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .glass-card:hover { box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04); }
+        @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fade-in 0.4s ease-out forwards; }
+        @keyframes pulse-skeleton { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .skeleton { animation: pulse-skeleton 1.5s ease-in-out infinite; background: #e5e7eb; border-radius: 0.5rem; }
+    </style>
+</head>
+
+<body>
+    <div class="flex min-h-screen bg-[#F8F9FA] text-[#1A1A1A]">
+        <!-- Sidebar -->
+        <aside class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex flex-col z-50 px-6 py-8">
+            <div class="flex items-center gap-2 mb-12 px-2">
+                <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                    <iconify-icon icon="lucide:wallet" class="text-white text-xl"></iconify-icon>
+                </div>
+                <span class="text-xl display-font font-extrabold tracking-tight">PennyWise</span>
+            </div>
+            <nav class="flex-1 space-y-1">
+                <a href="index.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon><span>Dashboard</span>
+                </a>
+                <a href="savings.html" class="flex items-center gap-3 px-3 py-3 bg-gray-50 text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:piggy-bank" class="text-xl"></iconify-icon><span>Savings</span>
+                </a>
+                <a href="social.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon><span>Social Finance</span>
+                </a>
+                <a href="activity.html" class="flex items-center gap-3 px-3 py-3 text-gray-500 hover:bg-gray-50 hover:text-black rounded-xl font-medium transition-all">
+                    <iconify-icon icon="lucide:history" class="text-xl"></iconify-icon><span>Activity</span>
+                </a>
+            </nav>
+            <div class="mt-auto">
+                <div class="p-4 bg-gray-50 rounded-2xl">
+                    <p class="text-xs text-gray-400 font-medium mb-1 uppercase tracking-wider">Student Plan</p>
+                    <div class="flex items-center justify-between"><span class="text-sm font-semibold">Free Member</span>
+                        <iconify-icon icon="lucide:chevron-right" class="text-gray-400"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 ml-64 p-10 max-w-[1440px]" style="view-transition-name: main-content">
+            <header class="flex justify-between items-end mb-12">
+                <div>
+                    <h1 class="text-4xl display-font font-extrabold tracking-tight mb-2">Savings Goals</h1>
+                    <p id="goals-subtitle" class="text-gray-500 text-lg">Loading goals...</p>
+                </div>
+                <button class="flex items-center gap-2 bg-black text-white px-6 py-3 rounded-full font-bold hover:opacity-90 transition-all shadow-sm">
+                    <iconify-icon icon="lucide:plus-circle" class="text-xl"></iconify-icon>Create New Goal
+                </button>
+            </header>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-12 gap-6 mb-10">
+                <div class="col-span-12 md:col-span-4 glass-card p-6 rounded-[1.5rem] flex items-center gap-5">
+                    <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:piggy-bank" class="text-2xl"></iconify-icon>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Total Saved</p>
+                        <p id="total-saved" class="text-2xl font-bold"><span class="skeleton inline-block h-7 w-32"></span></p>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-4 glass-card p-6 rounded-[1.5rem] flex items-center gap-5">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:target" class="text-2xl"></iconify-icon>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Combined Target</p>
+                        <p id="combined-target" class="text-2xl font-bold"><span class="skeleton inline-block h-7 w-32"></span></p>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-4 glass-card p-6 rounded-[1.5rem] flex items-center gap-5">
+                    <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:zap" class="text-2xl"></iconify-icon>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Active Goals</p>
+                        <p id="active-goals-count" class="text-2xl font-bold"><span class="skeleton inline-block h-7 w-8"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goals Grid -->
+            <div id="goals-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Loading skeletons -->
+                <div class="glass-card p-8 rounded-[2rem]">
+                    <div class="skeleton h-14 w-14 rounded-2xl mb-4"></div>
+                    <div class="skeleton h-6 w-40 mb-2"></div>
+                    <div class="skeleton h-4 w-32 mb-6"></div>
+                    <div class="skeleton h-4 w-full rounded-full mb-4"></div>
+                    <div class="skeleton h-4 w-24"></div>
+                </div>
+                <div class="glass-card p-8 rounded-[2rem]">
+                    <div class="skeleton h-14 w-14 rounded-2xl mb-4"></div>
+                    <div class="skeleton h-6 w-36 mb-2"></div>
+                    <div class="skeleton h-4 w-28 mb-6"></div>
+                    <div class="skeleton h-4 w-full rounded-full mb-4"></div>
+                    <div class="skeleton h-4 w-24"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        const GOAL_COLORS = {
+            'gray-900': { bg: 'bg-gray-900', text: 'text-white', bar: 'bg-black' },
+            'indigo-500': { bg: 'bg-indigo-50', text: 'text-indigo-600', bar: 'bg-indigo-500' },
+            'amber-500': { bg: 'bg-amber-50', text: 'text-amber-600', bar: 'bg-amber-500' },
+            'emerald-500': { bg: 'bg-emerald-50', text: 'text-emerald-600', bar: 'bg-emerald-500' }
+        };
+
+        async function loadSavings() {
+            if (!isAPIConfigured()) {
+                loadStaticSavings();
+                return;
+            }
+            try {
+                const goals = await PennyWiseAPI.getSavingsGoals();
+                renderSavings(goals);
+            } catch (err) {
+                console.error('Failed to load savings:', err);
+                loadStaticSavings();
+            }
+        }
+
+        function renderSavings(goals) {
+            const activeGoals = goals.filter(function(g) { return g.status === 'Active'; });
+            const totalSaved = goals.reduce(function(sum, g) { return sum + (Number(g.current_saved) || 0); }, 0);
+            const totalTarget = goals.reduce(function(sum, g) { return sum + (Number(g.target_amount) || 0); }, 0);
+
+            document.getElementById('goals-subtitle').textContent = 'You have ' + activeGoals.length + ' active goals. Keep it up!';
+            document.getElementById('total-saved').textContent = formatRupiah(totalSaved);
+            document.getElementById('combined-target').textContent = formatRupiah(totalTarget);
+            document.getElementById('active-goals-count').textContent = activeGoals.length;
+
+            const grid = document.getElementById('goals-grid');
+            grid.innerHTML = goals.map(function(goal, i) {
+                const colors = GOAL_COLORS[goal.theme_color] || GOAL_COLORS['gray-900'];
+                const pct = goal.percentage || 0;
+                const savedCompact = formatRupiahCompact(goal.current_saved);
+                const targetCompact = formatRupiahCompact(goal.target_amount);
+
+                return `
+                <div class="glass-card p-8 rounded-[2rem] flex flex-col justify-between animate-fade-in" style="animation-delay: ${(i + 1) * 0.1}s">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 ${colors.bg} ${colors.text} rounded-2xl flex items-center justify-center">
+                                <iconify-icon icon="${goal.icon || 'lucide:target'}" class="text-2xl"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">${goal.goal_name}</h3>
+                                <p class="text-gray-500">Target: ${formatRupiah(goal.target_amount)}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="p-2 hover:bg-gray-50 rounded-lg text-gray-400 hover:text-black transition-colors">
+                                <iconify-icon icon="lucide:edit-3"></iconify-icon>
+                            </button>
+                            <button class="p-2 hover:bg-rose-50 rounded-lg text-gray-400 hover:text-rose-500 transition-colors">
+                                <iconify-icon icon="lucide:trash-2"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between items-end mb-3">
+                            <span class="text-3xl font-bold">${pct}%</span>
+                            <span class="text-sm text-gray-400 font-medium">${savedCompact} / ${targetCompact}</span>
+                        </div>
+                        <div class="w-full h-4 bg-gray-100 rounded-full overflow-hidden">
+                            <div class="h-full ${colors.bar} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-50 flex justify-between text-sm">
+                        <span class="text-gray-500">Status: <span class="text-black font-semibold">${goal.status}</span></span>
+                        <button class="text-black font-bold hover:underline">Add Funds</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function loadStaticSavings() {
+            const goals = [
+                { id:'SAV-001', goal_name:'MacBook Air Fund', target_amount:14985000, icon:'lucide:laptop', theme_color:'gray-900', status:'Active', current_saved:10800000, percentage:72 },
+                { id:'SAV-002', goal_name:'PS5 Pro', target_amount:10485000, icon:'lucide:gamepad-2', theme_color:'indigo-500', status:'Active', current_saved:6710000, percentage:64 },
+                { id:'SAV-003', goal_name:'Summer Trip 2024', target_amount:37500000, icon:'lucide:palmtree', theme_color:'amber-500', status:'Active', current_saved:18000000, percentage:48 },
+                { id:'SAV-004', goal_name:'Sony XM5', target_amount:5250000, icon:'lucide:headphones', theme_color:'emerald-500', status:'Active', current_saved:2205000, percentage:42 },
+            ];
+            renderSavings(goals);
+        }
+
+        loadSavings();
+    </script>
+</body>
+
+</html>
